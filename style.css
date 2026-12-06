@@ -594,3 +594,6 @@ button.photo { display: block; width: 100%; padding: 0; cursor: zoom-in; font: i
 .front-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: -8px 0 26px; }
 .front-cta .pill { font-size: .85rem; padding: 7px 16px; }
 .front-cta .pill small { font-family: var(--mono); font-size: .68rem; opacity: .75; margin-left: 4px; }
+
+/* View on GitHub button inside case factboxes */
+.factbox .gh-link{display:inline-flex;margin-top:14px}
