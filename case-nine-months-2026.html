@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nine months of care, on one screen · The Healthcare Data Gazette</title>
+  <meta name="description" content="A ten-page Power BI dashboard tracking every service Mersal Foundation delivered in the first nine months of 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nine months of care, on one screen">
+  <meta property="og:description" content="A ten-page Power BI dashboard tracking every service Mersal Foundation delivered in the first nine months of 2026.">
+  <meta property="og:image" content="https://omarelbahtieny.github.io/img/9m-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece0c3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23ece0c3%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2240%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238e2b1c%22%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left"><a href="index.html#work">← Back to Case Files</a></div>
+      <div class="right"><button class="pill" data-toggle-theme>☾ Night edition</button><a class="pill cv" href="cv/Omar-Essa-ElBahtieny-CV.pdf" target="_blank" rel="noopener" title="Open Omar's CV (PDF)">CV</a><a class="pill solid" href="index.html#contact">Contact</a></div>
+    </div>
+  </div>
+
+  <header class="masthead" style="padding-top:14px">
+    <div class="wrap">
+      <a href="index.html" class="flag" style="font-size:clamp(2rem,4.4vw,3.4rem);display:inline-block">The Healthcare Data <span>Gazette</span></a>
+      <div class="under"><span>Case Files · Page 04</span><span class="motto">“I start with the question, not the chart”</span><span data-today>Today</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="art-head">
+      <p class="kicker rv">Dashboard · Mersal Foundation · January–September 2026</p>
+      <h1 class="banner rv" style="font-size:clamp(2.2rem,5.4vw,4.6rem)">Nine months of care, <em>on one screen.</em></h1>
+      <p class="deck rv">A ten-page Power BI dashboard that tracks every service Mersal Foundation delivered in the first nine months of 2026: cases, services and costs, by sector, program and month.</p>
+    </section>
+
+    <div class="art-meta rv">
+      <div><span class="label">Organization</span><b>Mersal Foundation · Information Center</b></div>
+      <div><span class="label">Period</span><b>Jan – Sep 2026</b></div>
+      <div><span class="label">Tools</span><b>Excel · Power Query · Power BI</b></div>
+      <div><span class="label">Scope</span><b>10 pages · 7 sectors &amp; programs</b></div>
+    </div>
+
+    <figure class="rv">
+      <button class="photo doc" data-zoom style="--r:1640/909" aria-label="Enlarge the home page"><img src="img/9m-home.jpg" alt="Home page of the nine-month dashboard: headline KPIs, monthly cost and cases, cost by sector and links to every page" width="1640" height="909"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+      <figcaption><b>Figure 1. The front page.</b> Headline figures with month-on-month change, monthly cost and cases, a quick read on performance, and a door to every section.</figcaption>
+    </figure>
+
+
+    <p class="datatag rv" style="margin:10px 0 0">🔒 Figures in every screenshot are blurred to protect Mersal Foundation's internal data. Layout, charts and interactions are shown as built.</p>
+    <div class="art-body">
+      <div class="main prose">
+        <h3 class="rv" style="margin-top:0">The brief</h3>
+        <p class="drop rv">Mersal Foundation runs medical care, social support, an oncology center, mental-health services, relief convoys and UNHCR-funded projects. Leadership needed to see all of it in one place: how many people were served, with which services, at what cost, and how each month compared with the last.</p>
+
+        <h3 class="rv">The approach</h3>
+        <ol class="steps rv">
+          <li><span><b>Collect.</b> Monthly service files from every department, in Excel.</span></li>
+          <li><span><b>Clean.</b> Unify names, categories and dates in Power Query, and count each beneficiary only once.</span></li>
+          <li><span><b>Model.</b> Build the Power BI data model and the DAX measures behind every card and chart.</span></li>
+          <li><span><b>Design.</b> An Arabic, right-to-left report in Mersal's own colors, with one page per sector or program.</span></li>
+        </ol>
+
+        <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“Every chart answers one question a manager actually asks.”<cite>— Design principle</cite></blockquote></div></div></div>
+
+        <h3 class="rv">What makes it work</h3>
+        <ul class="steps rv" style="counter-reset:none">
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>One switch, three lenses:</b> every page flips between cases, services and cost.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Change at a glance:</b> each headline figure carries a sparkline and its month-on-month change.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Beyond bar charts:</b> Pareto analysis, a department-to-service flow, a volume-versus-cost matrix and a map of Egypt.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Filters that matter:</b> period, service type, and beneficiary filters by gender, type and age group.</span></li>
+        </ul>
+      </div>
+
+      <aside class="side rv">
+        <div class="factbox">
+          <h5>At a glance</h5>
+          <div class="big">10<small style="font-size:.45em"> pages</small></div>
+          <p style="margin:2px 0 12px">one for each sector and program, plus a home page and an executive summary.</p>
+          <div class="facts" style="margin-top:0">
+            <div><span>Period</span><span>9 months, 2026</span></div>
+            <div><span>Language</span><span>Arabic (RTL)</span></div>
+            <div><span>Audience</span><span>Leadership</span></div>
+          </div>
+          <div class="chips" style="margin-top:12px"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="gallery-pages">
+      <div class="shead rv" style="margin-top:60px"><div><span class="kicker">Inside the report</span><h2>Eight more <em>pages</em></h2></div><span class="pg">Click any page to enlarge · figures blurred</span></div>
+      <div class="page-grid">
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-service-performance.jpg" alt="Service performance page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Service performance.</b> Volume by service type, Pareto analysis, sector shares and monthly trend.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-executive-summary.jpg" alt="Executive summary page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Executive summary.</b> Efficiency against the monthly average, month-on-month change and a volume-versus-cost matrix.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-medical.jpg" alt="Medical sector page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Medical sector.</b> Flow from department to service type, top categories and a service efficiency table.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-social.jpg" alt="Social sector page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Social sector.</b> Social service types, guest-house nights and monthly indicators.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-oncology.jpg" alt="Oncology center page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Oncology center.</b> Cancer-care services, cost per service by category and monthly performance.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-psychiatric.jpg" alt="Mental health file page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Mental health file.</b> Therapy sessions, psychiatric medication and hospital stays in one patient view.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-convoys.jpg" alt="Relief convoys page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>Relief convoys.</b> Medical and relief convoys by type and location, with a map of Egypt.</figcaption></figure>
+          <figure class="rv"><button class="photo doc" data-zoom style="--r:16/9;--pos:50% 0%"><img src="img/9m-unhcr.jpg" alt="UNHCR projects page of the dashboard" loading="lazy"><span class="zoom-hint">⤢</span></button><figcaption><b>UNHCR projects.</b> Partner-funded projects: cases, services, costs and month-on-month change.</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="next">
+      <a href="case-annual-2025.html"><span class="label">Next in Case Files</span><span class="hed">The year 2025, in one report →</span></a>
+    </div>
+
+    <footer class="colophon">
+      <span>Printed &amp; published in Cairo by Omar Essa ElBahtieny</span>
+      <span>© <span data-year>2026</span></span>
+      <a href="index.html">Front page ↑</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

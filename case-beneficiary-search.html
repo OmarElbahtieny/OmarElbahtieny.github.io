@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find any beneficiary, in under a minute · The Healthcare Data Gazette</title>
+  <meta name="description" content="A unified Power BI search system that lets Mersal Foundation's Call Center find any of 50,000+ beneficiary cases by any identifier, with the full record on one screen.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Find any beneficiary, in under a minute">
+  <meta property="og:description" content="A unified Power BI search system that lets Mersal Foundation's Call Center find any of 50,000+ beneficiary cases by any identifier, with the full record on one screen.">
+  <meta property="og:image" content="https://omarelbahtieny.github.io/img/birs-results.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece0c3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23ece0c3%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2240%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238e2b1c%22%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left"><a href="index.html#work">← Back to Case Files</a></div>
+      <div class="right"><button class="pill" data-toggle-theme>☾ Night edition</button><a class="pill cv" href="cv/Omar-Essa-ElBahtieny-CV.pdf" target="_blank" rel="noopener" title="Open Omar's CV (PDF)">CV</a><a class="pill solid" href="index.html#contact">Contact</a></div>
+    </div>
+  </div>
+
+  <header class="masthead" style="padding-top:14px">
+    <div class="wrap">
+      <a href="index.html" class="flag" style="font-size:clamp(2rem,4.4vw,3.4rem);display:inline-block">The Healthcare Data <span>Gazette</span></a>
+      <div class="under"><span>Case Files · Page 08</span><span class="motto">“I start with the question, not the chart”</span><span data-today>Today</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="art-head">
+      <p class="kicker rv">Search tool · Mersal Foundation · Call Center</p>
+      <h1 class="banner rv" style="font-size:clamp(2.2rem,5.4vw,4.6rem)">Find any beneficiary, <em>in under a minute.</em></h1>
+      <p class="deck rv">A unified search system in Power BI that lets Call Center agents find any of more than 50,000 beneficiary cases using whatever detail the caller has, and see the whole record on one screen.</p>
+    </section>
+
+    <div class="art-meta rv">
+      <div><span class="label">Organization</span><b>Mersal Foundation · Call Center</b></div>
+      <div><span class="label">Hands-on work</span><b>15 hours</b></div>
+      <div><span class="label">Tools</span><b>Excel · Power Query · Power BI</b></div>
+      <div><span class="label">Users</span><b>Call Center &amp; Operations teams</b></div>
+    </div>
+
+    <figure class="rv">
+      <button class="photo doc" data-zoom style="--r:1678/937" aria-label="Enlarge the search screen"><img src="img/birs-results.jpg" alt="Beneficiary search screen: a search box, seven identifier filters and a results table of beneficiaries, all with fictional data" width="1678" height="937"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+      <figcaption><b>Figure 1. The search screen.</b> One search box and seven identifier filters across the top, and every matching beneficiary listed below. The name and logo are fictional, to protect the organization's privacy.</figcaption>
+    </figure>
+
+    <p class="datatag rv" style="margin:10px 0 0">🔒 The name “CareLink”, the logo and every record in these screenshots are fictional, to protect the privacy of Mersal Foundation and its beneficiaries. Layout and search behavior are shown as built.</p>
+    <div class="art-body">
+      <div class="main prose">
+        <h3 class="rv" style="margin-top:0">The brief</h3>
+        <p class="drop rv">When a beneficiary calls Mersal Foundation, the agent has to find their file quickly. But callers give whatever they have to hand: a phone number, a name, a national ID, a UNHCR card. Finding the right case meant searching across more than one system before the agent could even start to help.</p>
+        <p class="rv">The Call Center asked for one place to search, by any detail, that shows everything about the beneficiary at once.</p>
+
+        <h3 class="rv">Search by anything the caller has</h3>
+        <div class="chips rv" style="margin-bottom:6px"><span>Phone number</span><span>Mobile number</span><span>Beneficiary name</span><span>National ID</span><span>Case code</span><span>UNHCR file number</span><span>UNHCR card number</span></div>
+        <p class="rv">Any one of these identifiers is enough. Once a match is found, all the beneficiary's details appear together in a single view, with no switching between systems.</p>
+
+        <h3 class="rv">The approach</h3>
+        <ol class="steps rv">
+          <li><span><b>Start from the master file.</b> Every registered case code, with family profiles built by the data entry team from national ID cards, birth certificates and other documents.</span></li>
+          <li><span><b>Clean &amp; validate.</b> Find and fix data quality issues in Excel: missing values, duplicates and inconsistencies.</span></li>
+          <li><span><b>Transform.</b> Shape the dataset in Power Query so every identifier can be searched reliably.</span></li>
+          <li><span><b>Model &amp; design.</b> Build the Power BI data model and a search interface shaped by the Call Center team's feedback.</span></li>
+        </ol>
+
+        <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“Callers give whatever they have. The search should accept all of it.”<cite>— Design principle</cite></blockquote></div></div></div>
+
+        <h3 class="rv">What it changes</h3>
+        <ul class="steps rv" style="counter-reset:none">
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>One search, seven ways in:</b> agents use whichever identifier the caller can give.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>The full record on one screen,</b> instead of hunting through several systems.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Faster, more accurate answers</b> for every beneficiary who calls.</span></li>
+        </ul>
+
+        <figure class="rv" style="margin-top:2em">
+          <button class="photo doc" data-zoom style="--r:1640/959" aria-label="Enlarge a single search result"><img src="img/birs-single.jpg" alt="Search for one case code returning a single beneficiary record, with fictional data" width="1640" height="959" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+          <figcaption><b>Figure 2. One match, one view.</b> Searching by a case code returns that beneficiary alone, with name, national ID, status and contact numbers in one row. Name, logo and data are fictional.</figcaption>
+        </figure>
+      </div>
+
+      <aside class="side rv">
+        <div class="factbox">
+          <h5>At a glance</h5>
+          <div class="big">50,000<small style="font-size:.45em">+</small></div>
+          <p style="margin:2px 0 12px">beneficiary cases, searchable from one screen.</p>
+          <div class="facts" style="margin-top:0">
+            <div><span>Search time</span><span>Under a minute</span></div>
+            <div><span>Identifiers</span><span>7</span></div>
+            <div><span>Hands-on work</span><span>15 hours</span></div>
+            <div><span>Users</span><span>Call Center agents</span></div>
+          </div>
+          <div class="chips" style="margin-top:12px"><span>Excel</span><span>Power Query</span><span>Power BI</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="next">
+      <a href="case-ten-years.html"><span class="label">Next in Case Files</span><span class="hed">A decade of records, one source of truth →</span></a>
+    </div>
+
+    <footer class="colophon">
+      <span>Printed &amp; published in Cairo by Omar Essa ElBahtieny</span>
+      <span>© <span data-year>2026</span></span>
+      <a href="index.html">Front page ↑</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
