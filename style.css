@@ -644,3 +644,14 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 
 #work .folder{margin-top:52px}
 #work .briefs{margin-top:56px}
+
+/* ===== Omar's portrait badge, fixed on every page ===== */
+.me-badge{position:fixed;z-index:60;top:56px;right:18px;width:66px;height:66px;border-radius:50%;padding:3px;background:var(--paper);border:2px solid var(--rule);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--news),0 10px 22px -10px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.me-badge.has-nav{top:60px}
+.me-badge img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:sepia(.25) contrast(1.03)}
+.me-badge:hover{transform:scale(1.06) rotate(-2deg)}
+.me-tag{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.7rem;letter-spacing:.04em;padding:6px 12px;opacity:0;pointer-events:none;transition:.25s;box-shadow:3px 3px 0 var(--news)}
+.me-tag b{display:block;font-family:var(--head);font-size:.95rem;letter-spacing:0}
+.me-badge:hover .me-tag,.me-badge:focus-visible .me-tag{opacity:1;transform:translateY(-50%)}
+@media (max-width:760px){.me-badge{width:50px;height:50px;top:auto;bottom:16px;right:14px}.me-badge.has-nav{top:auto}.me-tag{display:none}}
+@media print{.me-badge{display:none}}

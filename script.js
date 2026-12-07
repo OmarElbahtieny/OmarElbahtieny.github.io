@@ -74,3 +74,15 @@
     $$('.rv').forEach(function (el) { el.classList.add('in'); }); fill(document);
   }
 })();
+
+/* Omar's portrait: a small fixed circle that stays on screen on every page */
+(function () {
+  if (document.querySelector('.me-badge')) return;
+  var home = /(^|\/)(index\.html)?$/.test(location.pathname) || !/case-/.test(location.pathname);
+  var a = document.createElement('a');
+  a.className = 'me-badge' + (document.querySelector('.secnav') ? ' has-nav' : '');
+  a.href = home ? '#front' : 'index.html#front';
+  a.setAttribute('aria-label', 'Omar Essa ElBahtieny, Healthcare Data Analyst. Back to the front page');
+  a.innerHTML = '<img src="img/omar-avatar.jpg" alt="" width="120" height="120"><span class="me-tag"><b>Omar Essa ElBahtieny</b>Healthcare Data Analyst</span>';
+  document.body.appendChild(a);
+})();
