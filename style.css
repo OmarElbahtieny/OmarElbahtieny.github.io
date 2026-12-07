@@ -674,3 +674,11 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 @media (max-width:560px){.secnav .nav-me{width:58px;height:58px;top:4px}.secnav .wrap{padding-left:calc(18px + 66px)}}
 .me-badge{width:84px;height:84px}
 @media (max-width:760px){.me-badge{width:58px;height:58px}}
+
+/* Portrait appears only after scrolling past the big front-page portrait */
+.secnav .nav-me{opacity:0;transform:translateY(-14px) scale(.7);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.secnav.show-me .nav-me{opacity:1;transform:none;pointer-events:auto}
+.secnav.show-me .nav-me:hover{transform:scale(1.05)}
+.secnav .wrap{transition:padding-left .4s cubic-bezier(.2,.7,.2,1)}
+.secnav:not(.show-me) .wrap{padding-left:clamp(18px,3.6vw,44px)}
+@media (max-width:560px){.secnav:not(.show-me) .wrap{padding-left:18px}}

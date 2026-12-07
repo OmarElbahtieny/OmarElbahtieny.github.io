@@ -86,3 +86,14 @@
   a.innerHTML = '<img src="img/omar-avatar.jpg" alt="" width="120" height="120"><span class="me-tag"><b>Omar Essa ElBahtieny</b>Healthcare Data Analyst</span>';
   document.body.appendChild(a);
 })();
+/* Front page: show the portrait in the section bar only after scrolling past the big portrait */
+(function () {
+  var nav = document.querySelector('.secnav'), me = document.querySelector('.nav-me');
+  var big = document.querySelector('#front img[src*="lead.jpg"]');
+  if (!nav || !me) return;
+  if (!big) { nav.classList.add('show-me'); return; }
+  var ticking = false;
+  function check() { ticking = false; nav.classList.toggle('show-me', big.getBoundingClientRect().bottom < 0); }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  addEventListener('resize', check); check();
+})();
