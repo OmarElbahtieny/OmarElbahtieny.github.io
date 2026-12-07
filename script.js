@@ -77,7 +77,7 @@
 
 /* Omar's portrait: a small fixed circle that stays on screen on every page */
 (function () {
-  if (document.querySelector('.me-badge')) return;
+  if (document.querySelector('.me-badge') || document.querySelector('.nav-me')) return;
   var home = /(^|\/)(index\.html)?$/.test(location.pathname) || !/case-/.test(location.pathname);
   var a = document.createElement('a');
   a.className = 'me-badge' + (document.querySelector('.secnav') ? ' has-nav' : '');

@@ -655,3 +655,9 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 .me-badge:hover .me-tag,.me-badge:focus-visible .me-tag{opacity:1;transform:translateY(-50%)}
 @media (max-width:760px){.me-badge{width:50px;height:50px;top:auto;bottom:16px;right:14px}.me-badge.has-nav{top:auto}.me-tag{display:none}}
 @media print{.me-badge{display:none}}
+/* Omar's portrait inside the sticky section bar (front page) */
+.secnav .nav-me{flex:0 0 auto;width:38px;height:38px;padding:2px !important;border-radius:50% !important;background:var(--paper) !important;border:1.5px solid var(--rule);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--news);margin-right:12px;transition:transform .25s}
+.secnav .nav-me img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:sepia(.25) contrast(1.03)}
+.secnav .nav-me:hover{transform:scale(1.08)}
+@media (max-width:560px){.secnav .nav-me{width:34px;height:34px;margin-right:6px}}
+.secnav .nav-me{position:sticky;left:0;z-index:2}
