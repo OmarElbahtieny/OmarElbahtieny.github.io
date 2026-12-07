@@ -697,3 +697,5 @@ html[data-theme=night] .breaking-ar p{color:#1f1810}
 .ad-ar .ad-orn{color:#f3e7cc;opacity:.8}
 html[data-theme=night] .ad-ar p,html[data-theme=night] .ad-ar .ad-orn{color:#1f1810}
 @media (min-width:1260px){.ad-ar .ad-label{margin:0 -12px 6px}}
+.breaking-ar{width:max-content;max-width:100%}
+.breaking-ar p{justify-content:center;padding:10px 26px}
