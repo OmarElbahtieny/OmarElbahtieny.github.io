@@ -682,3 +682,10 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 .secnav .wrap{transition:padding-left .4s cubic-bezier(.2,.7,.2,1)}
 .secnav:not(.show-me) .wrap{padding-left:clamp(18px,3.6vw,44px)}
 @media (max-width:560px){.secnav:not(.show-me) .wrap{padding-left:18px}}
+/* Arabic joke: tilted breaking-news strip under Case Files */
+.breaking-ar{display:flex;align-items:stretch;max-width:760px;margin:44px auto 10px;transform:rotate(-1.8deg);border:2px solid var(--rule);background:var(--news);box-shadow:5px 5px 0 var(--rule)}
+.breaking-ar .bk-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--ink);color:var(--paper);font-family:"Amiri",serif;font-weight:700;font-size:1.25rem;letter-spacing:.02em}
+.breaking-ar .bk-label::before{content:"";width:9px;height:9px;border-radius:50%;background:#e04a2f;animation:pulse 1.4s infinite}
+.breaking-ar p{margin:0;padding:8px 18px;flex:1;display:flex;align-items:center;font-family:"Amiri",serif;font-weight:700;font-size:1.4rem;line-height:1.5;color:#f3e7cc}
+html[data-theme=night] .breaking-ar p{color:#1f1810}
+@media (max-width:560px){.breaking-ar{transform:rotate(-1.2deg);margin-top:36px}.breaking-ar .bk-label{font-size:1.05rem;padding:6px 10px}.breaking-ar p{font-size:1.12rem;padding:6px 12px}}
