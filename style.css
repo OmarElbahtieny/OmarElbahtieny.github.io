@@ -667,3 +667,10 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 .me-badge{padding:0;border:3px solid var(--news);background:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
 .secnav .nav-me img,.me-badge img{filter:none}
 @media (max-width:560px){.secnav .nav-me{width:38px;height:38px}}
+/* Portrait hangs below the section bar like a badge, head and shoulders */
+.secnav .nav-me{position:absolute;z-index:3;top:5px;left:max(clamp(18px,3.6vw,44px),calc(50% - var(--wrap)/2 + clamp(18px,3.6vw,44px)));width:84px;height:84px;margin:0;border:3px solid var(--news);box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.secnav .nav-me:hover{transform:scale(1.05)}
+.secnav .wrap{padding-left:calc(clamp(18px,3.6vw,44px) + 98px)}
+@media (max-width:560px){.secnav .nav-me{width:58px;height:58px;top:4px}.secnav .wrap{padding-left:calc(18px + 66px)}}
+.me-badge{width:84px;height:84px}
+@media (max-width:760px){.me-badge{width:58px;height:58px}}
