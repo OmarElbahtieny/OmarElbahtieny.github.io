@@ -661,3 +661,9 @@ html[data-theme=night] .file-stat{background:var(--ink);color:var(--paper)}
 .secnav .nav-me:hover{transform:scale(1.08)}
 @media (max-width:560px){.secnav .nav-me{width:34px;height:34px;margin-right:6px}}
 .secnav .nav-me{position:sticky;left:0;z-index:2}
+
+/* Portrait: one bold frame instead of several rings */
+.secnav .nav-me{width:42px;height:42px;padding:0 !important;border:2.5px solid var(--news);box-shadow:none;background:none !important}
+.me-badge{padding:0;border:3px solid var(--news);background:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.secnav .nav-me img,.me-badge img{filter:none}
+@media (max-width:560px){.secnav .nav-me{width:38px;height:38px}}
