@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The year 2025, in one report · The Healthcare Data Gazette</title>
-  <meta name="description" content="Mersal Foundation's 2025 annual report: service data from every department brought into one structured model, cleaned and verified, then turned into a Power BI dashboard and an Excel workbook.">
+  <meta name="description" content="Mersal Foundation's 2025 annual report: service data from every department brought into one structured model, cleaned and verified, then turned into an Excel workbook and the annual report.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The year 2025, in one report">
-  <meta property="og:description" content="Mersal Foundation's 2025 annual report: service data from every department brought into one structured model, cleaned and verified, then turned into a Power BI dashboard and an Excel workbook.">
+  <meta property="og:description" content="Mersal Foundation's 2025 annual report: service data from every department brought into one structured model, cleaned and verified, then turned into an Excel workbook and the annual report.">
   <meta property="og:image" content="https://omarelbahtieny.github.io/img/lead.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ece0c3">
@@ -36,14 +36,14 @@
     <section class="art-head">
       <p class="kicker rv">Annual report · Mersal Foundation · January–December 2025</p>
       <h1 class="banner rv" style="font-size:clamp(2.2rem,5.4vw,4.6rem)">The year 2025, <em>in one report.</em></h1>
-      <p class="deck rv">Service data from every department of Mersal Foundation, gathered into one structured model, completed, cleaned and verified, then turned into a Power BI dashboard and an Excel workbook.</p>
+      <p class="deck rv">Service data from every department of Mersal Foundation, gathered into one structured model, completed, cleaned and verified, then turned into an Excel workbook and the annual report.</p>
     </section>
 
     <div class="art-meta rv">
       <div><span class="label">Organization</span><b>Mersal Foundation</b></div>
       <div><span class="label">Period</span><b>Jan – Dec 2025</b></div>
-      <div><span class="label">Tools</span><b>Excel · Power Query · Power BI</b></div>
-      <div><span class="label">Delivered</span><b>Dashboard · Excel workbook</b></div>
+      <div><span class="label">Tools</span><b>Excel · Power Query · Pivot Tables · DAX</b></div>
+      <div><span class="label">Delivered</span><b>Excel workbook · Annual report</b></div>
     </div>
 
     <!-- screenshots to be added later; all figures will be blurred -->
@@ -52,17 +52,33 @@
       <span class="c-year">2025</span>
       <span class="c-sub">Cases · Services · Cost</span>
     </div>
-    <p class="datatag rv" style="margin:10px 0 0">🔒 Screenshots of the dashboard will be added soon, with every figure blurred to protect Mersal Foundation's internal data.</p>
 
     <div class="art-body">
       <div class="main prose">
         <h3 class="rv" style="margin-top:0">The brief</h3>
         <p class="drop rv">By the end of 2025, every department at Mersal Foundation held its own record of the cases it served and the services it delivered, each in a different shape. The annual report had to answer simple questions across all of them: how many people were served, with which services, and at what cost.</p>
-        <p class="rv">The answer is a Power BI dashboard and an Excel workbook built on one dataset, where every beneficiary is counted once, no matter how many departments helped them.</p>
+        <p class="rv">The answer is an Excel workbook built on one dataset with Power Query, Pivot Tables and DAX, where every beneficiary is counted once, no matter how many departments helped them.</p>
 
         <h3 class="rv">Where the data came from</h3>
         <div class="chips rv" style="margin-bottom:6px"><span>Social data</span><span>Social services</span><span>Sponsorships</span><span>Relief convoys</span><span>Guest house</span><span>Medical administration</span><span>Follow-up</span><span>Oncology</span><span>Dialysis center</span><span>Neonatal incubators</span><span>Ambulance</span><span>Medical services</span><span>UNHCR files &amp; services</span></div>
         <p class="rv">Social, medical and partner-funded work, from every department, brought together for one annual report.</p>
+
+        <figure class="rv sheet-fig">
+          <div class="photo doc sheet-shot" style="--r:1600/565"><img src="img/2025-sheet-blurred.jpg" alt="The 2025 service sheet, fully blurred: only the column headers are readable" width="1600" height="565" loading="lazy"><span class="stamp">Confidential</span></div>
+          <figcaption><b>Behind the scenes.</b> The working sheet behind the report, one row per service delivered: beneficiary code, type of entity, service location, entity, beneficiary, service type, times delivered, cost and month. Every name and figure is blurred to protect Mersal Foundation's beneficiaries and internal data.</figcaption>
+        </figure>
+
+        <h3 class="rv">What the report covered</h3>
+        <ul class="svc-map rv">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="4" y="8.5" width="16" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></svg><span>Medicines</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10V3M10.3 13l-6 3.5M13.7 13l6 3.5"/><circle cx="12" cy="12" r="9"/></svg><span>Radiotherapy</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-6 3-11 8-11s8 3 8 7-3 6-6 6h-2l-3 2v-2c-3 0-5-1-5-2z"/><path d="M9 13h6"/></svg><span>Psychological support</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M7 10h10M12 14l-4 6M12 14l4 6"/></svg><span>Physiotherapy &amp; speech therapy</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 5.5 7.6 5.5 11a5.5 5.5 0 0 1-11 0C6.5 10.6 9 7.5 12 3z"/><path d="M9.5 15h5M12 12.5v5"/></svg><span>Dialysis</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>Radioactive iodine therapy</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V7M3 13h18v6M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.6"/></svg><span>Psychiatric hospital stays</span></li>
+        </ul>
+        <p class="rv">Where a service was funded through UNHCR projects, the report kept it apart from Mersal Foundation's own work, so each source is counted on its own.</p>
 
         <h3 class="rv">The approach</h3>
         <ol class="steps rv">
@@ -75,6 +91,18 @@
         </ol>
 
         <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“One year, every department, one dataset.”<cite>— Project summary</cite></blockquote></div></div></div>
+
+        <h3 class="rv">Skills on the job</h3>
+        <ul class="skill-list rv">
+          <li><b>ETL.</b> Pulling data from many department files, transforming it and loading it into one model.</li>
+          <li><b>Data cleaning &amp; validation.</b> Repeated cleaning passes, and every record checked for accuracy.</li>
+          <li><b>Data modeling.</b> Linking the tables so cases, services and costs connect.</li>
+          <li><b>Data understanding.</b> Learning the business rules behind each department's records.</li>
+          <li><b>Categorization &amp; segmentation.</b> One service classification, and services split by department and funding source.</li>
+          <li><b>KPI design.</b> Choosing the measures leadership tracks: cases, services and cost.</li>
+          <li><b>Reporting &amp; data storytelling.</b> Turning the year's data into a report leadership can read.</li>
+          <li><b>Data confidentiality.</b> Protecting beneficiaries' names and the foundation's internal figures.</li>
+        </ul>
 
         <h3 class="rv">What it delivers</h3>
         <ul class="steps rv" style="counter-reset:none">
@@ -92,9 +120,9 @@
           <div class="facts" style="margin-top:0">
             <div><span>Period</span><span>2025</span></div>
             <div><span>Covers</span><span>Cases, services, cost</span></div>
-            <div><span>Delivered</span><span>Dashboard &amp; Excel</span></div>
+            <div><span>Delivered</span><span>Excel &amp; annual report</span></div>
           </div>
-          <div class="chips" style="margin-top:12px"><span>Excel</span><span>Power Query</span><span>Power BI</span></div>
+          <div class="chips" style="margin-top:12px"><span>Excel</span><span>Power Query</span><span>Pivot Tables</span><span>DAX</span></div>
         <a class="pill solid gh-link" href="https://github.com/OmarElbahtieny/mersal-annual-report-2025" target="_blank" rel="noopener">View on GitHub ↗</a></div>
       </aside>
     </div>
