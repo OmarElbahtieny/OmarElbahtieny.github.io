@@ -845,3 +845,10 @@ html[data-theme=night] .ad-ar p,html[data-theme=night] .ad-ar .ad-orn{color:#1f1
 @media (min-width:901px){.sl-col h5{min-height:3.4em;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:content-box}}
 
 @media (min-width:901px){.sl-cols{grid-template-columns:repeat(5,1fr)}.sl-col{padding:0 14px}.sl-col h5{font-size:.98rem}}
+
+/* ===== name on the right of the sticky nav ===== */
+.secnav .nav-name{position:absolute;z-index:3;top:50%;right:max(clamp(18px,3.6vw,44px),calc(50% - var(--wrap)/2 + clamp(18px,3.6vw,44px)));transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;padding:0 !important;border-radius:0 !important;background:none !important;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.secnav.show-me .nav-name{opacity:1;pointer-events:auto}
+.secnav .nav-name b{font-family:var(--head);font-size:1.05rem;font-weight:800;color:var(--ink)}
+.secnav .nav-name span{font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--news);margin-top:2px}
+@media (max-width:1100px){.secnav .nav-name{display:none}}
