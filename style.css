@@ -852,3 +852,68 @@ html[data-theme=night] .ad-ar p,html[data-theme=night] .ad-ar .ad-orn{color:#1f1
 .secnav .nav-name b{font-family:var(--head);font-size:1.05rem;font-weight:800;color:var(--ink)}
 .secnav .nav-name span{font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--news);margin-top:2px}
 @media (max-width:1100px){.secnav .nav-name{display:none}}
+
+/* ===== Letters to the Editor (reader feedback form) ===== */
+.letters{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;margin-top:10px}
+.letters-intro h3{font-family:var(--head);font-weight:900;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;margin:8px 0 12px}
+.letters-intro p{color:var(--ink-2);margin:0 0 12px}
+.letters-intro .letters-note{font-family:var(--type);font-size:.86rem;color:var(--muted);border-top:1px dotted var(--ink-2);padding-top:10px}
+.coupon{position:relative;border:2px dashed var(--rule);padding:30px 28px 24px;background:rgba(255,250,235,.25)}
+[data-theme="night"] .coupon{background:rgba(0,0,0,.15)}
+.coupon .scissors{position:absolute;top:-15px;left:22px;font-size:1.3rem;background:var(--paper);padding:0 6px;line-height:1}
+.coupon-head{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;text-align:center;border-bottom:3px double var(--rule);padding-bottom:10px}
+.coupon fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.coupon legend,.coupon .field > span{display:block;font-family:var(--head);font-weight:700;font-size:1rem;margin-bottom:6px;padding:0}
+.coupon .field i{font-family:var(--body);font-weight:400;color:var(--muted);font-size:.86rem}
+.stars-row{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.stars-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.stars-row label{font-size:2.1rem;line-height:1;cursor:pointer;color:transparent;-webkit-text-stroke:1.4px var(--ink);transition:color .15s,transform .15s}
+.stars-row label:hover,.stars-row label:hover ~ label,.stars-row input:checked ~ label{color:var(--news);-webkit-text-stroke-color:var(--news)}
+.stars-row label:hover{transform:scale(1.12)}
+.stars-row input:focus-visible + label{outline:2px solid var(--data);outline-offset:3px}
+.stars-say{display:block;font-family:var(--type);font-size:.84rem;color:var(--muted);margin-top:4px;min-height:1.2em}
+.coupon .field{display:block;margin:0 0 14px}
+.coupon input[type=text],.coupon input[type=email],.coupon textarea,.coupon select{width:100%;box-sizing:border-box;font-family:var(--body);font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:6px 2px;border-radius:0}
+.coupon textarea{border:1.5px solid var(--ink);padding:10px;resize:vertical;min-height:110px;background-image:repeating-linear-gradient(transparent 0 27px,var(--hair) 27px 28px);background-position:0 9px;line-height:28px}
+.coupon select{cursor:pointer}
+.coupon select option{background:var(--paper);color:var(--ink)}
+.coupon input:focus,.coupon textarea:focus,.coupon select:focus{outline:none;border-color:var(--data);box-shadow:0 2px 0 var(--data)}
+.coupon .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.coupon .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.coupon-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.coupon-foot .pill{font-size:.9rem;padding:9px 20px}
+.coupon-foot .pill[disabled]{opacity:.55;cursor:wait}
+.letter-status{font-family:var(--type);font-size:.9rem}
+.letter-status.err{color:var(--news)}
+.coupon.sent > :not(.scissors):not(.sent-note){display:none}
+.sent-note{text-align:center;padding:18px 6px}
+.sent-note .stamp-ok{display:inline-block;font-family:var(--head);font-weight:900;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--news);border:3px double var(--news);padding:6px 18px;transform:rotate(-4deg);margin-bottom:14px}
+.sent-note p{margin:0 auto;max-width:420px;color:var(--ink-2)}
+@media (max-width:820px){.letters{grid-template-columns:1fr;gap:22px}.coupon{padding:26px 16px 20px}.coupon .field-row{grid-template-columns:1fr;gap:0}}
+.coupon .field-row{align-items:end}
+
+/* now-desk with a single track */
+.now-desk.one-track{grid-template-columns:1fr 2.5fr}
+@media (max-width:900px){.now-desk.one-track{grid-template-columns:1fr}}
+
+/* on the desk: three tracks under a full-width head */
+.now-desk.three-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+.now-desk.three-track .nd-head{grid-column:1/-1;border-bottom:1px solid color-mix(in srgb,var(--paper) 22%,transparent)}
+.now-desk.three-track .nd-head + div{border-left:0}
+@media (max-width:900px){.now-desk.three-track{grid-template-columns:1fr}}
+
+/* front page: who Omar is, readable in the first screen */
+.hero-role{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px auto 10px;text-align:center}
+.hero-role .hr-name{font-family:var(--head);font-weight:700;font-size:clamp(1.05rem,1.8vw,1.3rem);letter-spacing:.02em}
+.hero-role .hr-title{display:inline-flex;align-items:center;gap:14px;font-family:var(--head);font-weight:900;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.1;color:var(--news);padding:6px 4px;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.hero-role .hr-title i{font-style:normal;font-weight:400;color:var(--ink-2)}
+.hero-role .hr-title::before,.hero-role .hr-title::after{content:"★";font-size:.5em;color:var(--ink-2)}
+.hero-role .hr-title{white-space:nowrap}
+@media (max-width:600px){.hero-role .hr-title{font-size:clamp(1.2rem,6.4vw,1.6rem);gap:10px}.hero-role .hr-title::before,.hero-role .hr-title::after{content:none}}
+
+/* press strip: five steps; skills listing: three columns */
+.press ol{grid-template-columns:repeat(5,1fr)}
+@media (max-width:760px){.press ol{grid-template-columns:1fr 1fr}.press li:nth-child(odd){border-left:0;padding-left:0}.press li:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:560px){.press ol{grid-template-columns:1fr}}
+.sl-cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.sl-cols.three{grid-template-columns:1fr}}

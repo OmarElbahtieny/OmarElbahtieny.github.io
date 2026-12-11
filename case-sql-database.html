@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D.B_Mersal: Central Database · The Healthcare Data Gazette</title>
+  <meta name="description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a staged and transactional load, business rules in SQL views, 640,000+ rows. In progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="D.B_Mersal: Central Database">
+  <meta property="og:description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a staged and transactional load, business rules in SQL views, 640,000+ rows. In progress.">
+  <meta property="og:image" content="https://omarelbahtieny.github.io/img/sqldb-diagram.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece0c3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23ece0c3%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2240%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238e2b1c%22%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left"><a href="index.html#work">← Back to Case Files</a></div>
+      <div class="right"><button class="pill" data-toggle-theme>☾ Night edition</button><a class="pill cv" href="cv/Omar-Essa-ElBahtieny-CV.pdf" target="_blank" rel="noopener" title="Open Omar's CV (PDF)">CV</a><a class="pill solid" href="index.html#contact">Contact</a></div>
+    </div>
+  </div>
+
+  <header class="masthead" style="padding-top:14px">
+    <div class="wrap">
+      <a href="index.html" class="flag" style="font-size:clamp(2rem,4.4vw,3.4rem);display:inline-block">The Healthcare Data <span>Gazette</span></a>
+      <div class="under"><span>Case Files · Page 03</span><span class="motto">“Without data, you’re just another person with an opinion.” <small>— W. Edwards Deming</small></span><span data-today>Today</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="art-head">
+      <p class="kicker rv"><span class="dev-inline">● In progress</span> · Mersal Foundation · Microsoft SQL Server</p>
+      <h1 class="banner rv" style="font-size:clamp(2.2rem,5.4vw,4.6rem)">D.B_Mersal: <em>Central Database</em></h1>
+      <p class="deck rv">I designed and built D.B_Mersal, a central SQL Server database that brings the foundation's scattered Excel service files into one governed model. Every file loads the same safe way, and every report counts cases and services by the same rules.</p>
+    </section>
+
+    <div class="art-meta rv">
+      <div><span class="label">Organization</span><b>Mersal Foundation · Information Center</b></div>
+      <div><span class="label">My role</span><b>Designed &amp; built it, solo</b></div>
+      <div><span class="label">Stack</span><b>SQL Server 2025 · T-SQL · PowerShell</b></div>
+      <div><span class="label">Status</span><b style="color:var(--news)">In progress</b></div>
+    </div>
+
+    <figure class="rv">
+      <button class="photo doc" data-zoom style="--r:1380/655" aria-label="Enlarge the database diagram"><img src="img/sqldb-diagram.png" alt="SQL Server database diagram: the central svc.ServiceRecord table linked by foreign keys to ben.Beneficiary and to lookup tables such as ServiceCategory, Sector, ReportingEntity and ServiceLocation" width="1380" height="655"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+      <figcaption><b>Figure 1. Part of the schema.</b> The central service table links by real foreign keys to the beneficiary table and to its lookups. Column names only; no data.</figcaption>
+    </figure>
+
+    <div class="art-body">
+      <div class="main prose">
+        <h3 class="rv" style="margin-top:0">The brief</h3>
+        <p class="drop rv">Mersal Foundation's service history lived in dozens of Excel files, roughly one per service, covering about ten years. Columns differed from file to file, the same Arabic name was spelled several ways, and some services were recorded in two files. Every report meant consolidating by hand, and the rules for what counts as a case lived in people's heads.</p>
+        <p class="rv">The goal: one central database that loads any file safely, keeps the counting rules in one place, and is ready for reports and Power BI.</p>
+
+        <h3 class="rv">What made it hard</h3>
+        <ul class="steps rv" style="counter-reset:none">
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Files that don't match:</b> different column names and orders, and Arabic names spelled several ways.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Counting rules:</b> pre-aggregated rows, guest-house companions, and services reported in two files.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Safe reloads:</b> monthly updates must never duplicate or half-load data.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Trust:</b> every figure must be traceable to the file and row it came from.</span></li>
+        </ul>
+
+        <h3 class="rv">What I built</h3>
+        <ol class="mypart rv">
+          <li><b>Database design</b><span>Layered schemas for reference data, beneficiaries, services, staging, loading, reporting and utilities. Primary keys, UNIQUE constraints, real foreign keys, and about 27 indexes for fast joins and filters.</span><em>SQL Server · T-SQL</em></li>
+          <li><b>A staged, safe load</b><span>A PowerShell script reads every Excel or CSV file in a folder, matching columns by name, into a staging table. A stored procedure then maps the rows into the central table inside a transaction: any error rolls the whole load back.</span><em>PowerShell · Stored procedure</em></li>
+          <li><b>Reloads without duplicates</b><span>Loading a corrected file replaces its old rows, so monthly updates never double-count.</span><em>Idempotent load</em></li>
+          <li><b>Traceable numbers</b><span>Every row keeps its source file, Excel row number and load batch. Rejected rows are reported and warnings are logged, never silently dropped.</span><em>Data lineage</em></li>
+          <li><b>Clean Arabic data</b><span>A function normalizes Arabic text so name variants match; dates follow one rule, the approved date; service categories are standardized.</span><em>fn_ArabicKey</em></li>
+          <li><b>Business rules in SQL</b><span>One reporting view holds the counting logic: distinct cases, aggregated rows, companions counted as services but not cases, convoy and genetic-program flags. Duplicate source files are excluded through a rules table, not hard-coded.</span><em>SQL views</em></li>
+          <li><b>Ready for analysis</b><span>A library of queries for cases, services and cost by year, month and category, plus a Power BI DAX measure that follows the same rules.</span><em>CTEs · ROLLUP · DAX</em></li>
+        </ol>
+
+        <h3 class="rv">How data flows</h3>
+        <ol class="nd-flow rv" style="margin-bottom:1.2em"><li>Excel / CSV files</li><li>PowerShell loader</li><li>Staging table</li><li>Stored procedure</li><li>Central tables</li><li class="out">Reporting views</li><li class="out">Queries &amp; Power BI</li></ol>
+
+        <figure class="rv" style="margin:1.4em 0 2em">
+          <button class="photo doc" data-zoom style="--r:1109/876" aria-label="Enlarge the reporting view code"><img src="img/sqldb-view-1.png" alt="T-SQL code of the rpt.vw_FactService reporting view" width="1109" height="876" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+          <figcaption><b>Figure 2. The reporting view.</b> The counting rules written once in T-SQL: the approved date, distinct cases, aggregated rows and program flags.</figcaption>
+        </figure>
+
+        <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“The same question should return the same number, in every report.”<cite>— The rule behind the database</cite></blockquote></div></div></div>
+
+        <figure class="rv" style="margin:1.4em 0 2em">
+          <button class="photo doc" data-zoom style="--r:1150/865" aria-label="Enlarge the load script"><img src="img/sqldb-loader.png" alt="PowerShell load script Load-Services.ps1 in VS Code" width="1150" height="865" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+          <figcaption><b>Figure 3. The loader.</b> Load-Services.ps1 stages each file, then hands over to the stored procedure.</figcaption>
+        </figure>
+
+        <h3 class="rv">Results so far</h3>
+        <ul class="steps rv" style="counter-reset:none">
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>640,000+ service rows</b> in one database. The first load took 634,405 rows and reported 25 rejected ones instead of dropping them.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Row counts reconciled</b> with every source file.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>One source of truth:</b> every report reads the same view, with no manual consolidation.</span></li>
+        </ul>
+
+        <figure class="rv" style="margin:1.4em 0 2em;max-width:520px">
+          <button class="photo doc" data-zoom style="--r:655/652" aria-label="Enlarge the summary query"><img src="img/sqldb-rollup-blurred.png" alt="ROLLUP query on the reporting view with its results blurred" width="655" height="652" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
+          <figcaption><b>Figure 4. One query, the whole picture.</b> Cases, services and cost by service category, with a grand total from ROLLUP. Figures blurred: internal data.</figcaption>
+        </figure>
+
+        <h3 class="rv">Still on the desk</h3>
+        <ul class="steps rv" style="counter-reset:none">
+          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>A Power BI dashboard</b> on the reporting view.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>More data:</b> demographics, family composition and approvals.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>Reconciling totals</b> with an approved annual report.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>Monthly refresh</b> is run by hand today, as new data reaches the Information Center.</span></li>
+        </ul>
+      </div>
+
+      <aside class="side rv">
+        <div class="factbox">
+          <h5>At a glance</h5>
+          <div class="big">640K<small style="font-size:.45em">+ rows</small></div>
+          <p style="margin:2px 0 12px">in one SQL Server database, loaded and checked the same way every time.</p>
+          <div class="facts" style="margin-top:0">
+            <div><span>Database</span><span>D.B_Mersal</span></div>
+            <div><span>Platform</span><span>SQL Server 2025</span></div>
+            <div><span>Schemas</span><span>7 layers</span></div>
+            <div><span>Indexes</span><span>~27 beyond PKs</span></div>
+            <div><span>Status</span><span style="color:var(--news)">In progress</span></div>
+            <div><span>My role</span><span>Design &amp; build, solo</span></div>
+          </div>
+          <h5 style="margin-top:16px">Tools</h5>
+          <div class="chips" style="margin-top:6px"><span>SQL Server</span><span>T-SQL</span><span>SSMS</span><span>PowerShell</span><span>Python</span><span>Excel</span><span>Power BI · DAX</span></div>
+        </div>
+        <p class="datatag" style="margin-top:12px">Work in progress, December 2026. Internal figures are blurred; the row counts are shown with permission.</p>
+      </aside>
+    </div>
+
+    <div class="next">
+      <a href="case-nine-months-2026.html"><span class="label">Next in Case Files</span><span class="hed">Nine months of care, on one screen →</span></a>
+    </div>
+
+    <footer class="colophon">
+      <span>Printed &amp; published in Cairo by Omar Essa ElBahtieny</span>
+      <span>© <span data-year>2026</span></span>
+      <a href="index.html">Front page ↑</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
