@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A decade of records, one source of truth · The Healthcare Data Gazette</title>
-  <meta name="description" content="Ten years of Mersal Foundation's historical files (2014–2024), 21 service files and 640,000+ rows, consolidated into one unified database. Completed and approved, December 2026.">
+  <meta name="description" content="Ten years of Mersal Foundation's historical files (2014–2024), 21 service files and 634,405 rows, consolidated into one unified data model. Completed and approved, December 2026.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="A decade of records, one source of truth">
-  <meta property="og:description" content="Ten years of Mersal Foundation's historical files (2014–2024), 21 service files and 640,000+ rows, consolidated into one unified database. Completed and approved, December 2026.">
+  <meta property="og:description" content="Ten years of Mersal Foundation's historical files (2014–2024), 21 service files and 634,405 rows, consolidated into one unified data model. Completed and approved, December 2026.">
   <meta property="og:image" content="https://omarelbahtieny.github.io/img/ten-years-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ece0c3">
@@ -36,7 +36,7 @@
     <section class="art-head">
       <p class="kicker rv"><span class="dev-inline">✓ Case closed</span> · Mersal Foundation · Data from 2014–2024</p>
       <h1 class="banner rv" style="font-size:clamp(2.2rem,5.4vw,4.6rem)">A decade of records, <em>one source of truth.</em></h1>
-      <p class="deck rv">Ten years of historical files, 21 service files and more than 640,000 rows, consolidated into one unified database that can produce any report, in any format, on demand. Completed and approved by the departments and the foundation.</p>
+      <p class="deck rv">Ten years of historical files, 21 service files and 634,405 rows, consolidated into one unified data model that can produce any report, in any format, on demand. Completed and approved by the departments and the foundation.</p>
     </section>
 
     <div class="art-meta rv">
@@ -55,7 +55,7 @@
       <div class="main prose">
         <h3 class="rv" style="margin-top:0">The brief</h3>
         <p class="drop rv">Mersal Foundation's history lived in separate files: operational logs, medical services, social services, each kept by a different department in its own format. Any question that crossed two departments meant matching files by hand.</p>
-        <p class="rv">The goal was bigger than tidying ten years of files. It was to build one comprehensive database, linking every department, so that any report can be generated in real time and in whatever format leadership needs.</p>
+        <p class="rv">The goal was bigger than tidying ten years of files. It was to build one comprehensive data model, linking every department, so that any report can be generated in real time and in whatever format leadership needs.</p>
 
         <h3 class="rv">What links together</h3>
         <div class="chips rv" style="margin-bottom:6px"><span>Medical services</span><span>Medical administration</span><span>Follow-up</span><span>Oncology</span><span>Sponsorships</span><span>Guest house</span><span>PKU program</span><span>Case information</span><span>Committee decisions</span><span>Social research</span><span>Family framework</span><span>+ shared Date table</span></div>
@@ -65,18 +65,25 @@
         <ol class="steps rv">
           <li><span><b>Standardize.</b> Reorganize every file into standard templates, one per department and service.</span></li>
           <li><span><b>Clean.</b> Remove duplicates and errors, fill in missing data and resolve inconsistencies in Power Query.</span></li>
-          <li><span><b>Verify.</b> Review each file against system logs and official approvals before it enters the database.</span></li>
+          <li><span><b>Verify.</b> Review each file against system logs and official approvals before it enters the model.</span></li>
           <li><span><b>Link &amp; model.</b> Connect departments in a Power BI data model, ready for dashboards and recurring reports.</span></li>
         </ol>
 
         <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“Each file was reviewed against system logs and official approvals.”<cite>— From the project notes</cite></blockquote></div></div></div>
 
         <h3 class="rv">The result</h3>
-        <p class="rv">The project is complete. All 21 service files, holding more than 640,000 rows, were finished and approved by the departments and the foundation. I led the project, working with the Information Center team.</p>
+        <p class="rv">The project is complete. All 21 service files, holding 634,405 rows, were finished and approved by the departments and the foundation. I led the project, working with the Information Center team.</p>
         <figure class="rv" style="margin:1.4em 0 2em">
           <button class="photo doc" data-zoom style="--r:1737/860" aria-label="Enlarge the service files"><img src="img/ten-years-files.png" alt="Folder of completed Excel service files, one per service, from ambulance and Ramadan meals to oncology, surgeries and dialysis" width="1737" height="860" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
           <figcaption><b>Figure 2. The finished files.</b> 18 of the 21 completed service files, one per service. Three more are not pictured.</figcaption>
         </figure>
+
+        <a class="case-link rv" href="case-sql-database.html">
+          <span class="cl-mark">→</span>
+          <span class="cl-label">Next chapter · Case No. 02</span>
+          <p class="cl-text">The work didn't end at approval. These 21 finished files became the first data loaded into D.B_Mersal, the central SQL Server database I'm now building, where every report counts cases and services by the same rules, and the base for the interactive dashboard of the whole decade now being built there.</p>
+          <span class="cl-go">Read Case No. 02: D.B_Mersal →</span>
+        </a>
 
         <h3 class="rv">What it makes possible</h3>
         <ul class="steps rv" style="counter-reset:none">
@@ -92,17 +99,18 @@
         <div class="factbox">
           <h5>At a glance</h5>
           <div class="big">10<small style="font-size:.45em"> years</small></div>
-          <p style="margin:2px 0 12px">of Mersal's records, 2014–2024, in one database.</p>
+          <p style="margin:2px 0 12px">of Mersal's records, 2014–2024, in one data model.</p>
           <div class="timeline-bar" data-start="2025-07-01" data-end="2026-12-01" style="margin-top:34px">
             <div class="tb-track"><b class="tb-fill"></b><i class="tb-today"></i></div>
             <div class="tb-labels"><span>Jul 2025<br><small>Started</small></span><span class="tb-now">✓ Done</span><span>Dec 2026<br><small>Completed</small></span></div>
           </div>
           <div class="facts" style="margin-top:14px">
-            <div><span>Rows</span><span>640,000+</span></div>
+            <div><span>Rows</span><span>634,405</span></div>
             <div><span>Service files</span><span>21</span></div>
             <div><span>Status</span><span style="color:var(--news)">Completed</span></div>
             <div><span>My role</span><span>Project lead</span></div>
             <div><span>Team</span><span>Information Center</span></div>
+            <div><span>Next chapter</span><span><a href="case-sql-database.html">Case No. 02 →</a></span></div>
           </div>
           <div class="chips" style="margin-top:12px"><span>Excel</span><span>Power Query</span><span>Power BI</span></div>
         <a class="pill solid gh-link" href="https://github.com/OmarElbahtieny/mersal-ten-years-data-model" target="_blank" rel="noopener">View on GitHub ↗</a></div>
@@ -111,7 +119,7 @@
     </div>
 
     <div class="next">
-      <a href="case-nine-months-2026.html"><span class="label">Next in Case Files</span><span class="hed">Nine months of care, on one screen →</span></a>
+      <a href="case-sql-database.html"><span class="label">Next in Case Files · The next chapter</span><span class="hed">D.B_Mersal: Central Database →</span></a>
     </div>
 
     <footer class="colophon">

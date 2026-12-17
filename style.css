@@ -917,3 +917,42 @@ html[data-theme=night] .ad-ar p,html[data-theme=night] .ad-ar .ad-orn{color:#1f1
 @media (max-width:560px){.press ol{grid-template-columns:1fr}}
 .sl-cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.sl-cols.three{grid-template-columns:1fr}}
+
+/* ===== Linked cases: ten-year files -> D.B_Mersal ===== */
+.case-link{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;margin:1.6em 0 2em;padding:16px 18px;border:1.5px dashed var(--news);background:color-mix(in srgb,var(--paper-2) 60%,var(--paper));color:var(--ink);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.case-link:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--news)}
+.case-link .cl-mark{grid-row:span 3;font-family:var(--head);font-weight:900;font-size:2rem;line-height:1;color:var(--news)}
+.case-link .cl-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--news)}
+.case-link .cl-text{font-family:var(--body);margin:0;color:var(--ink-2)}
+.case-link .cl-go{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--data)}
+#work .case-thread{display:flex;align-items:center;gap:14px;margin:30px 0 -26px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--news)}
+#work .case-thread::before,#work .case-thread::after{content:"";flex:1;border-top:1.5px dashed var(--news)}
+#work .case-thread a{color:inherit;text-decoration:none;text-align:center}
+#work .case-thread a:hover{text-decoration:underline}
+html[data-theme=night] .case-link{background:var(--paper-2)}
+@media (max-width:640px){#work .case-thread{font-size:.64rem;gap:8px}}
+/* flow chips inside article pages (outside the dark "On the desk" box) */
+.prose .nd-flow li{color:var(--ink-2)}
+.prose .nd-flow li.out{border-color:var(--news);color:var(--news);background:none}
+.prose .nd-flow li:not(:last-child)::after,.prose .nd-flow li.out + li.out::before{color:var(--news)}
+/* By the numbers: two speed figures set side by side */
+.kpi-pair{grid-template-columns:1fr 1fr;align-items:start;gap:8px 0}
+.kpi-pair .kp-head{grid-column:1/-1;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--news);display:flex;align-items:center;gap:8px}
+.kpi-pair .kp-head::after{content:"";flex:1;border-top:1px dashed var(--news)}
+.kpi-pair .kp-cell{display:flex;flex-direction:column;gap:5px;padding-right:12px}
+.kpi-pair .kp-cell + .kp-cell{border-left:1px solid var(--hair);padding:0 0 0 12px}
+.kpi-pair .t{font-size:.76rem}
+/* "In his own words": interview clipping */
+.iv-card{position:relative;max-width:820px;margin:18px auto 8px;padding:34px 38px 26px;background:color-mix(in srgb,var(--paper-2) 70%,var(--paper));border:1.5px solid var(--rule);box-shadow:7px 7px 0 -1px var(--paper),7px 7px 0 0 var(--rule);transform:rotate(-.6deg)}
+.iv-card .iv-tape{position:absolute;top:-13px;left:50%;width:120px;height:26px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,#efe3c2 70%,transparent);border:1px solid color-mix(in srgb,var(--hair) 25%,transparent);box-shadow:0 2px 4px rgba(60,40,15,.15)}
+.iv-card .iv-stamp{position:absolute;top:16px;right:18px;font-family:var(--type);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--news);border:2px solid var(--news);padding:2px 9px;transform:rotate(6deg);opacity:.85}
+.iv-card .iv-q,.iv-card .iv-a{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.iv-card .iv-mark{font-family:var(--head);font-weight:900;font-size:3.2rem;line-height:.85;color:var(--news);text-align:center}
+.iv-card .iv-a .iv-mark{color:var(--data)}
+.iv-card .iv-q p{margin:0;font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;padding-right:110px}
+.iv-card .iv-a{margin-top:18px;padding-top:18px;border-top:1px dashed var(--hair)}
+.iv-card .iv-a p{margin:0;font-size:1.12rem;line-height:1.7;color:var(--ink-2)}
+.iv-card .iv-lead{font-family:var(--head);font-style:italic;font-weight:700;color:var(--ink);font-size:1.15em}
+.iv-card mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--news) 28%,transparent) 58%);color:var(--ink);padding:0 2px}
+.iv-card figcaption{margin-top:14px;text-align:right;font-family:var(--type);font-size:.85rem;color:var(--ink-2)}
+@media (max-width:640px){.iv-card{padding:30px 18px 20px;transform:none}.iv-card .iv-q,.iv-card .iv-a{grid-template-columns:36px 1fr;gap:10px}.iv-card .iv-mark{font-size:2.3rem}.iv-card .iv-q p{padding-right:0;padding-top:28px}}

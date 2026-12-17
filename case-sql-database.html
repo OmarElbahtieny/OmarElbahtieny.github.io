@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>D.B_Mersal: Central Database · The Healthcare Data Gazette</title>
-  <meta name="description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a staged and transactional load, business rules in SQL views, 640,000+ rows. In progress.">
+  <meta name="description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a safe and repeatable load, business rules in SQL views, 640,000+ rows. In progress.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="D.B_Mersal: Central Database">
-  <meta property="og:description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a staged and transactional load, business rules in SQL views, 640,000+ rows. In progress.">
+  <meta property="og:description" content="Omar designed and built D.B_Mersal, a central SQL Server database for Mersal Foundation: layered schemas, a safe and repeatable load, business rules in SQL views, 640,000+ rows. In progress.">
   <meta property="og:image" content="https://omarelbahtieny.github.io/img/sqldb-diagram.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ece0c3">
@@ -42,7 +42,7 @@
     <div class="art-meta rv">
       <div><span class="label">Organization</span><b>Mersal Foundation · Information Center</b></div>
       <div><span class="label">My role</span><b>Designed &amp; built it, solo</b></div>
-      <div><span class="label">Stack</span><b>SQL Server 2025 · T-SQL · PowerShell</b></div>
+      <div><span class="label">Stack</span><b>SQL Server 2025 · PowerShell</b></div>
       <div><span class="label">Status</span><b style="color:var(--news)">In progress</b></div>
     </div>
 
@@ -54,58 +54,63 @@
     <div class="art-body">
       <div class="main prose">
         <h3 class="rv" style="margin-top:0">The brief</h3>
-        <p class="drop rv">Mersal Foundation's service history lived in dozens of Excel files, roughly one per service, covering about ten years. Columns differed from file to file, the same Arabic name was spelled several ways, and some services were recorded in two files. Every report meant consolidating by hand, and the rules for what counts as a case lived in people's heads.</p>
+        <p class="drop rv">Mersal Foundation's service history lived in Excel files, roughly one per service: 21 historical files covering about ten years, plus the 2026 file. Columns differed from file to file, the same Arabic name was spelled several ways, and some services were recorded in two files. Every report meant consolidating by hand, and the rules for what counts as a case lived in people's heads.</p>
         <p class="rv">The goal: one central database that loads any file safely, keeps the counting rules in one place, and is ready for reports and Power BI.</p>
+
+        <a class="case-link rv" href="case-ten-years.html">
+          <span class="cl-mark">←</span>
+          <span class="cl-label">Built on · Case No. 01</span>
+          <p class="cl-text">This database stands on the ten-year project. The 21 historical service files finished and approved there were its first load; the 2026 file followed.</p>
+          <span class="cl-go">Read Case No. 01: A decade of records →</span>
+        </a>
 
         <h3 class="rv">What made it hard</h3>
         <ul class="steps rv" style="counter-reset:none">
           <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Files that don't match:</b> different column names and orders, and Arabic names spelled several ways.</span></li>
-          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Counting rules:</b> pre-aggregated rows, guest-house companions, and services reported in two files.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Counting rules:</b> what counts as a case or a service had to mean the same thing in every report.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Safe reloads:</b> monthly updates must never duplicate or half-load data.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Trust:</b> every figure must be traceable to the file and row it came from.</span></li>
         </ul>
 
         <h3 class="rv">What I built</h3>
         <ol class="mypart rv">
-          <li><b>Database design</b><span>Layered schemas for reference data, beneficiaries, services, staging, loading, reporting and utilities. Primary keys, UNIQUE constraints, real foreign keys, and about 27 indexes for fast joins and filters.</span><em>SQL Server · T-SQL</em></li>
-          <li><b>A staged, safe load</b><span>A PowerShell script reads every Excel or CSV file in a folder, matching columns by name, into a staging table. A stored procedure then maps the rows into the central table inside a transaction: any error rolls the whole load back.</span><em>PowerShell · Stored procedure</em></li>
+          <li><b>Database design</b><span>Seven layered schemas, from reference data and beneficiaries to services and reporting. Primary keys, UNIQUE constraints, real foreign keys, and about 27 indexes.</span><em>SQL Server</em></li>
+          <li><b>A safe, repeatable load</b><span>A PowerShell script reads every Excel file in a folder, matching columns by name, and loads it into the central tables the same way every time.</span><em>PowerShell</em></li>
           <li><b>Reloads without duplicates</b><span>Loading a corrected file replaces its old rows, so monthly updates never double-count.</span><em>Idempotent load</em></li>
           <li><b>Traceable numbers</b><span>Every row keeps its source file, Excel row number and load batch. Rejected rows are reported and warnings are logged, never silently dropped.</span><em>Data lineage</em></li>
-          <li><b>Clean Arabic data</b><span>A function normalizes Arabic text so name variants match; dates follow one rule, the approved date; service categories are standardized.</span><em>fn_ArabicKey</em></li>
-          <li><b>Business rules in SQL</b><span>One reporting view holds the counting logic: distinct cases, aggregated rows, companions counted as services but not cases, convoy and genetic-program flags. Duplicate source files are excluded through a rules table, not hard-coded.</span><em>SQL views</em></li>
+          <li><b>Business rules in SQL</b><span>One reporting view holds the counting logic, written once, so every report counts cases and services the same way.</span><em>SQL views</em></li>
           <li><b>Ready for analysis</b><span>A library of queries for cases, services and cost by year, month and category, plus a Power BI DAX measure that follows the same rules.</span><em>CTEs · ROLLUP · DAX</em></li>
         </ol>
 
         <h3 class="rv">How data flows</h3>
-        <ol class="nd-flow rv" style="margin-bottom:1.2em"><li>Excel / CSV files</li><li>PowerShell loader</li><li>Staging table</li><li>Stored procedure</li><li>Central tables</li><li class="out">Reporting views</li><li class="out">Queries &amp; Power BI</li></ol>
+        <ol class="nd-flow rv" style="margin-bottom:1.2em"><li>Excel files</li><li>PowerShell loader</li><li>Central tables</li><li class="out">Reporting views</li><li class="out">Queries &amp; Power BI</li></ol>
 
-        <figure class="rv" style="margin:1.4em 0 2em">
-          <button class="photo doc" data-zoom style="--r:1109/876" aria-label="Enlarge the reporting view code"><img src="img/sqldb-view-1.png" alt="T-SQL code of the rpt.vw_FactService reporting view" width="1109" height="876" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
-          <figcaption><b>Figure 2. The reporting view.</b> The counting rules written once in T-SQL: the approved date, distinct cases, aggregated rows and program flags.</figcaption>
-        </figure>
-
-        <div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“The same question should return the same number, in every report.”<cite>— The rule behind the database</cite></blockquote></div></div></div>
+<div class="clip quote rv" style="--rot:-1.5deg;margin:2em 0"><span class="tape"></span><div class="scrap"><div class="readable"><blockquote class="pull" style="font-size:1.6rem">“The same question should return the same number, in every report.”<cite>— The rule behind the database</cite></blockquote></div></div></div>
 
         <figure class="rv" style="margin:1.4em 0 2em">
           <button class="photo doc" data-zoom style="--r:1150/865" aria-label="Enlarge the load script"><img src="img/sqldb-loader.png" alt="PowerShell load script Load-Services.ps1 in VS Code" width="1150" height="865" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
-          <figcaption><b>Figure 3. The loader.</b> Load-Services.ps1 stages each file, then hands over to the stored procedure.</figcaption>
+          <figcaption><b>Figure 2. The loader.</b> Load-Services.ps1 reads each Excel file and loads it into the database.</figcaption>
         </figure>
 
         <h3 class="rv">Results so far</h3>
         <ul class="steps rv" style="counter-reset:none">
-          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>640,000+ service rows</b> in one database. The first load took 634,405 rows and reported 25 rejected ones instead of dropping them.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>640,000+ service rows</b> in one database. The first load, the 21 historical files, took 634,405 rows and reported 25 rejected ones instead of dropping them.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>Row counts reconciled</b> with every source file.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>→</span><span><b>One source of truth:</b> every report reads the same view, with no manual consolidation.</span></li>
         </ul>
 
         <figure class="rv" style="margin:1.4em 0 2em;max-width:520px">
           <button class="photo doc" data-zoom style="--r:655/652" aria-label="Enlarge the summary query"><img src="img/sqldb-rollup-blurred.png" alt="ROLLUP query on the reporting view with its results blurred" width="655" height="652" loading="lazy"><span class="zoom-hint">⤢ Click to enlarge</span></button>
-          <figcaption><b>Figure 4. One query, the whole picture.</b> Cases, services and cost by service category, with a grand total from ROLLUP. Figures blurred: internal data.</figcaption>
+          <figcaption><b>Figure 3. One query, the whole picture.</b> Cases, services and cost by service category, with a grand total from ROLLUP. Figures blurred: internal data.</figcaption>
         </figure>
+
+        <h3 class="rv">In progress: the decade, on one dashboard</h3>
+        <p class="rv">The database is half of this project. The other half is a full, interactive Power BI dashboard for the ten years of data, built on D.B_Mersal so that every chart counts cases and services by the same rules as the database. The work has started; screenshots will follow when it is ready.</p>
+        <ol class="nd-flow rv" style="margin-bottom:1.2em"><li>Ten-year files · Case No. 01</li><li>D.B_Mersal</li><li>Reporting views</li><li class="out">Interactive dashboard</li></ol>
 
         <h3 class="rv">Still on the desk</h3>
         <ul class="steps rv" style="counter-reset:none">
-          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>A Power BI dashboard</b> on the reporting view.</span></li>
+          <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>Finishing the interactive Power BI dashboard</b> for the ten years of data.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>More data:</b> demographics, family composition and approvals.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>Reconciling totals</b> with an approved annual report.</span></li>
           <li style="grid-template-columns:28px 1fr"><span>○</span><span><b>Monthly refresh</b> is run by hand today, as new data reaches the Information Center.</span></li>
@@ -124,15 +129,17 @@
             <div><span>Indexes</span><span>~27 beyond PKs</span></div>
             <div><span>Status</span><span style="color:var(--news)">In progress</span></div>
             <div><span>My role</span><span>Design &amp; build, solo</span></div>
+            <div><span>Built on</span><span><a href="case-ten-years.html">Case No. 01 ←</a></span></div>
           </div>
           <h5 style="margin-top:16px">Tools</h5>
-          <div class="chips" style="margin-top:6px"><span>SQL Server</span><span>T-SQL</span><span>SSMS</span><span>PowerShell</span><span>Python</span><span>Excel</span><span>Power BI · DAX</span></div>
+          <div class="chips" style="margin-top:6px"><span>SQL Server</span><span>SSMS</span><span>PowerShell</span><span>Python</span><span>Excel</span><span>Power BI · DAX</span></div>
         </div>
         <p class="datatag" style="margin-top:12px">Work in progress, December 2026. Internal figures are blurred; the row counts are shown with permission.</p>
       </aside>
     </div>
 
     <div class="next">
+      <a href="case-ten-years.html"><span class="label">Previous chapter · Case No. 01</span><span class="hed">← A decade of records, one source of truth</span></a>
       <a href="case-nine-months-2026.html"><span class="label">Next in Case Files</span><span class="hed">Nine months of care, on one screen →</span></a>
     </div>
 
