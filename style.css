@@ -956,3 +956,10 @@ html[data-theme=night] .case-link{background:var(--paper-2)}
 .iv-card mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--news) 28%,transparent) 58%);color:var(--ink);padding:0 2px}
 .iv-card figcaption{margin-top:14px;text-align:right;font-family:var(--type);font-size:.85rem;color:var(--ink-2)}
 @media (max-width:640px){.iv-card{padding:30px 18px 20px;transform:none}.iv-card .iv-q,.iv-card .iv-a{grid-template-columns:36px 1fr;gap:10px}.iv-card .iv-mark{font-size:2.3rem}.iv-card .iv-q p{padding-right:0;padding-top:28px}}
+/* ---------- Notebook ruled lines behind the page ---------- */
+:root{--line:rgba(47,74,94,.17);--line-soft:rgba(47,74,94,.075);--margin-line:rgba(142,43,28,.38)}
+[data-theme="night"]{--line:rgba(230,215,181,.12);--line-soft:rgba(230,215,181,.05);--margin-line:rgba(201,101,78,.42)}
+body{position:relative}
+body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 35px,var(--line-soft) 35px 36px)}
+@media (min-width:1341px){body::after{background:linear-gradient(90deg,transparent 27px,var(--margin-line) 27px 28.5px,transparent 28.5px),repeating-linear-gradient(180deg,transparent 0 35px,var(--line) 35px 36px);-webkit-mask:linear-gradient(90deg,#000 calc(50% - 640px),rgba(0,0,0,.3) calc(50% - 590px) calc(50% + 590px),#000 calc(50% + 640px));mask:linear-gradient(90deg,#000 calc(50% - 640px),rgba(0,0,0,.3) calc(50% - 590px) calc(50% + 590px),#000 calc(50% + 640px))}}
+@media print{body::after{display:none}}
